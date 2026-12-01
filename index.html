@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="J GROUPE EDUCATION — cours de soutien scolaire à domicile et à distance, du collège au lycée.">
+  <title>J GROUPE EDUCATION | Soutien scolaire</title>
+  <style>
+    :root {
+      --navy: #10233f;
+      --blue: #1769aa;
+      --cyan: #27b6c7;
+      --pale: #eef7fb;
+      --ink: #243247;
+      --muted: #617086;
+      --white: #fff;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--ink);
+      line-height: 1.6;
+      background: var(--white);
+    }
+    a { color: inherit; text-decoration: none; }
+    .topbar {
+      background: var(--navy);
+      color: white;
+      padding: 10px 6%;
+      font-size: .9rem;
+      text-align: center;
+    }
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 18px 6%;
+      background: white;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      box-shadow: 0 3px 18px rgba(16,35,63,.08);
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .logo {
+      width: 48px; height: 48px; border-radius: 14px;
+      display: grid; place-items: center;
+      color: white; font-weight: 800; font-size: 1.05rem;
+      background: linear-gradient(135deg, var(--blue), var(--cyan));
+      letter-spacing: -1px;
+    }
+    .brand-name { color: var(--navy); font-weight: 800; letter-spacing: .5px; }
+    .brand-sub { color: var(--muted); font-size: .76rem; }
+    nav { display: flex; align-items: center; gap: 25px; font-size: .95rem; font-weight: 700; }
+    nav a:hover { color: var(--blue); }
+    .hero {
+      padding: 90px 6% 84px;
+      color: white;
+      background:
+        radial-gradient(circle at 85% 15%, rgba(39,182,199,.35), transparent 28%),
+        linear-gradient(120deg, #10233f 0%, #174d7a 58%, #1769aa 100%);
+    }
+    .hero-inner { max-width: 1120px; margin: auto; }
+    .eyebrow {
+      display: inline-block; padding: 7px 13px; border-radius: 30px;
+      background: rgba(255,255,255,.13); color: #d8f8fb;
+      font-size: .85rem; font-weight: 700; letter-spacing: .4px;
+    }
+    h1 { max-width: 760px; margin: 20px 0; font-size: clamp(2.3rem, 5vw, 4.2rem); line-height: 1.12; }
+    .hero p { max-width: 680px; color: #e4eff8; font-size: 1.12rem; }
+    .actions { display: flex; flex-wrap: wrap; gap: 13px; margin-top: 30px; }
+    .btn {
+      display: inline-block; padding: 13px 22px; border-radius: 9px;
+      font-weight: 700; transition: transform .2s, opacity .2s;
+    }
+    .btn:hover { transform: translateY(-2px); opacity: .94; }
+    .btn-light { background: white; color: var(--navy); }
+    .btn-outline { border: 1px solid rgba(255,255,255,.65); color: white; }
+    section { padding: 72px 6%; }
+    .container { max-width: 1120px; margin: auto; }
+    .section-head { max-width: 720px; margin: 0 auto 38px; text-align: center; }
+    .section-head .tag { color: var(--blue); text-transform: uppercase; letter-spacing: 1.4px; font-size: .78rem; font-weight: 800; }
+    h2 { color: var(--navy); font-size: clamp(1.8rem, 3vw, 2.55rem); line-height: 1.2; margin: 10px 0 12px; }
+    .section-head p { color: var(--muted); margin: 0; }
+    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .card {
+      padding: 27px; border: 1px solid #e5edf3; border-radius: 16px;
+      background: white; box-shadow: 0 8px 28px rgba(16,35,63,.055);
+    }
+    .card-icon {
+      width: 48px; height: 48px; display: grid; place-items: center;
+      border-radius: 13px; background: var(--pale); color: var(--blue);
+      font-size: 1.45rem; margin-bottom: 18px;
+    }
+    .card h3 { color: var(--navy); margin: 0 0 8px; font-size: 1.18rem; }
+    .card p { color: var(--muted); margin: 0; }
+    .soft { background: var(--pale); }
+    .subjects { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+    .subject {
+      padding: 12px 20px; border-radius: 30px; background: white;
+      border: 1px solid #dceaf1; color: var(--navy); font-weight: 700;
+    }
+    .levels { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .level {
+      padding: 30px; border-radius: 16px; background: white;
+      border-left: 5px solid var(--cyan); box-shadow: 0 8px 28px rgba(16,35,63,.05);
+    }
+    .level h3 { margin: 0 0 8px; color: var(--navy); }
+    .level p { margin: 0; color: var(--muted); }
+    .callout {
+      text-align: center; padding: 45px 25px; border-radius: 20px;
+      color: white; background: linear-gradient(120deg, var(--navy), var(--blue));
+    }
+    .callout h2 { color: white; }
+    .callout p { color: #e3eef8; max-width: 650px; margin: 0 auto 22px; }
+    footer { padding: 28px 6%; background: #0b1b30; color: #d4dfeb; text-align: center; font-size: .9rem; }
+    footer strong { color: white; }
+    @media (max-width: 760px) {
+      header { align-items: flex-start; flex-direction: column; }
+      nav { flex-wrap: wrap; gap: 14px; }
+      .hero { padding-top: 65px; }
+      .cards, .levels { grid-template-columns: 1fr; }
+      section { padding: 56px 6%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">Votre réussite scolaire commence par un accompagnement de qualité.</div>
+
+  <header>
+    <a class="brand" href="#accueil" aria-label="J GROUPE EDUCATION - Accueil">
+      <div class="logo">JG</div>
+      <div>
+        <div class="brand-name">J GROUPE EDUCATION</div>
+        <div class="brand-sub">Soutien scolaire • Collège & Lycée</div>
+      </div>
+    </a>
+    <nav aria-label="Navigation principale">
+      <a href="#accueil">Accueil</a>
+      <a href="#services">Nos services</a>
+      <a href="#matieres">Matières</a>
+      <a href="#niveaux">Niveaux</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="accueil">
+      <div class="hero-inner">
+        <span class="eyebrow">Un accompagnement adapté à chaque élève</span>
+        <h1>Donnez à votre réussite les moyens d'avancer.</h1>
+        <p>
+          J GROUPE EDUCATION propose des cours de soutien scolaire à domicile
+          et à distance. Nous accompagnons les élèves du collège et du lycée
+          pour consolider leurs acquis, mieux comprendre les cours et progresser
+          avec confiance.
+        </p>
+        <div class="actions">
+          <a class="btn btn-light" href="#services">Découvrir nos services</a>
+          <a class="btn btn-outline" href="#contact">Nous contacter</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="container">
+        <div class="section-head">
+          <span class="tag">Nos services</span>
+          <h2>Apprendre dans les meilleures conditions</h2>
+          <p>Deux formules pour répondre aux besoins et au rythme de chaque élève.</p>
+        </div>
+        <div class="cards">
+          <article class="card">
+            <div class="card-icon">⌂</div>
+            <h3>Cours à domicile</h3>
+            <p>Un accompagnement pédagogique de proximité, dans un cadre de travail adapté et rassurant.</p>
+          </article>
+          <article class="card">
+            <div class="card-icon">◎</div>
+            <h3>Cours à distance</h3>
+            <p>Des séances en ligne pour apprendre et réviser depuis chez soi, avec souplesse et régularité.</p>
+          </article>
+          <article class="card">
+            <div class="card-icon">✓</div>
+            <h3>Suivi pédagogique</h3>
+            <p>Des explications, des exercices d'application et un travail progressif pour consolider les acquis.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="soft" id="matieres">
+      <div class="container">
+        <div class="section-head">
+          <span class="tag">Nos matières</span>
+          <h2>Un soutien dans les matières essentielles</h2>
+          <p>Des cours adaptés au programme et au niveau de chaque apprenant.</p>
+        </div>
+        <div class="subjects">
+          <span class="subject">Mathématiques</span>
+          <span class="subject">Physique-Chimie</span>
+          <span class="subject">Sciences naturelles</span>
+          <span class="subject">Français</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="niveaux">
+      <div class="container">
+        <div class="section-head">
+          <span class="tag">Nos niveaux</span>
+          <h2>Un accompagnement du collège au lycée</h2>
+          <p>Les contenus et les exercices sont adaptés aux objectifs scolaires de chaque niveau.</p>
+        </div>
+        <div class="levels">
+          <article class="level">
+            <h3>Collège</h3>
+            <p>Revoir les notions fondamentales, renforcer les méthodes de travail et préparer les évaluations.</p>
+          </article>
+          <article class="level">
+            <h3>Lycée</h3>
+            <p>Approfondir les connaissances, développer le raisonnement et se préparer aux examens.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <div class="callout">
+          <h2>Construisons ensemble la réussite de votre enfant.</h2>
+          <p>Pour obtenir des renseignements sur nos cours, les matières proposées ou les modalités d'accompagnement, contactez J GROUPE EDUCATION.</p>
+          <a class="btn btn-light" href="mailto:">Demander des renseignements</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <strong>J GROUPE EDUCATION</strong> — Cours de soutien à domicile et à distance
+    <br>© <span id="year"></span> J GROUPE EDUCATION. Tous droits réservés.
+  </footer>
+  <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+</body>
+</html>
